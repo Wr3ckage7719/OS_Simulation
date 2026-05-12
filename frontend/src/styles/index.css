@@ -1,0 +1,98 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-ink: 15 23 42;
+  --color-fog: 248 250 252;
+  --color-accent: 12 116 117;
+  --color-gold: 245 158 11;
+}
+
+body {
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  color: rgb(var(--color-ink));
+  background:
+    radial-gradient(circle at 10% 15%, rgba(56, 189, 248, 0.25), transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(250, 204, 21, 0.18), transparent 40%),
+    linear-gradient(180deg, rgba(248, 250, 252, 1) 0%, rgba(226, 232, 240, 1) 100%);
+  min-height: 100vh;
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-white/70 bg-white/75 shadow-panel backdrop-blur;
+    animation: rise 0.45s ease-out both;
+  }
+
+  .panel-heading {
+    @apply text-xs uppercase tracking-[0.2em] text-ink/60;
+  }
+
+  .status-dot {
+    @apply h-2.5 w-2.5 rounded-full;
+    box-shadow: 0 0 0 6px rgba(15, 23, 42, 0.08);
+    animation: pulse 1.6s ease-in-out infinite;
+  }
+
+  .grid-surface {
+    background-image:
+      radial-gradient(rgba(15, 23, 42, 0.08) 1px, transparent 1px),
+      linear-gradient(135deg, rgba(15, 23, 42, 0.05), transparent 55%);
+    background-size: 20px 20px, cover;
+  }
+
+  .queue-track {
+    @apply rounded-2xl border border-ink/10 bg-white/80 p-4;
+  }
+
+  .queue-chip {
+    @apply flex flex-col gap-1 rounded-xl border border-ink/10 bg-white px-3 py-2 shadow-panel;
+    animation: queue-in 0.35s ease-out both;
+  }
+
+  .queue-chip-active {
+    @apply border-ink/30 bg-ink text-white;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes queue-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .status-dot {
+    animation: none;
+  }
+}

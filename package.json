@@ -1,0 +1,24 @@
+{
+  "name": "nexusos-lab",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared",
+    "desktop"
+  ],
+  "scripts": {
+    "dev": "npm run build:ts && concurrently \"npm run dev --workspace=frontend\" \"npm run watch:ts\" \"npm run start --workspace=desktop\"",
+    "watch:ts": "tsc -b -w",
+    "build:ts": "tsc -b",
+    "build": "npm run build:ts && npm run build --workspace=frontend",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "package": "npm run build && npm run package --workspace=desktop",
+    "make": "npm run build && npm run make --workspace=desktop"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1",
+    "typescript": "^5.6.3"
+  }
+}
