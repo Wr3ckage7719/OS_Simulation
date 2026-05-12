@@ -1,6 +1,7 @@
 export type EventType =
   | "SIMULATION_STARTED"
   | "SIMULATION_STOPPED"
+  | "SIMULATION_RESET"
   | "CPU_TICK"
   | "PROCESS_CREATED"
   | "PROCESS_STATE_CHANGED"
@@ -9,7 +10,8 @@ export type EventType =
   | "MEMORY_FREED"
   | "PAGE_FAULT"
   | "DEVICE_INTERRUPT"
-  | "DEADLOCK_DETECTED";
+  | "DEADLOCK_DETECTED"
+  | "SECURITY_AUDIT";
 
 export interface SimulationEvent<T = unknown> {
   type: EventType;

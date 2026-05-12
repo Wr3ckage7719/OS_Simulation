@@ -14,11 +14,14 @@ export interface SimProcess {
   state: ProcessState;
 }
 
+export type PageReplacement = "fifo" | "lru";
+
 export interface SimulationConfig {
   tickMs: number;
   quantum: number;
   totalMemory: number;
   pageSize: number;
+  pageReplacement: PageReplacement;
 }
 
 export interface WorkloadDefinition {
@@ -31,4 +34,4 @@ export interface Workload {
   processes: WorkloadDefinition[];
 }
 
-export type SchedulerType = "fcfs" | "round-robin";
+export type SchedulerType = "fcfs" | "round-robin" | "sjf" | "priority";

@@ -11,6 +11,8 @@ import { MetricsCollector } from "../core/metrics";
 import { ProcessManager } from "../process/process-manager";
 import { FcfsScheduler } from "../scheduler/fcfs";
 import { RoundRobinScheduler } from "../scheduler/round-robin";
+import { SjfScheduler } from "../scheduler/sjf";
+import { PriorityScheduler } from "../scheduler/priority";
 import type { Scheduler } from "../scheduler/types";
 import { MemoryManager } from "../memory/memory-manager";
 import { DeviceManager } from "../devices/device-manager";
@@ -21,7 +23,8 @@ const DEFAULT_CONFIG: SimulationConfig = {
   tickMs: 250,
   quantum: 2,
   totalMemory: 1024,
-  pageSize: 4
+  pageSize: 4,
+  pageReplacement: "fifo"
 };
 
 export const createDefaultConfig = (): SimulationConfig => ({
@@ -40,6 +43,7 @@ export class SimulationEngine {
   private config: SimulationConfig;
   private clock: SimulationClock;
   private scheduler: Scheduler;
+  private schedulerType: SchedulerType;
   private timer: NodeJS.Timeout | null = null;
   private running = false;
 
@@ -49,6 +53,7 @@ export class SimulationEngine {
   ) {
     this.config = config;
     this.clock = new SimulationClock(config.tickMs);
+    this.schedulerType = schedulerType;
     this.scheduler = this.createScheduler(schedulerType, config);
     this.memoryManager = new MemoryManager(this.eventBus, config);
 
@@ -67,12 +72,19 @@ export class SimulationEngine {
     return { ...this.config };
   }
 
+  getSchedulerType(): SchedulerType {
+    return this.schedulerType;
+  }
+
   setConfig(config: Partial<SimulationConfig>): void {
     this.config = { ...this.config, ...config };
+    this.clock.updateTickMs(this.config.tickMs);
     this.memoryManager.updateConfig(this.config);
+    this.scheduler = this.createScheduler(this.schedulerType, this.config);
   }
 
   setScheduler(type: SchedulerType): void {
+    this.schedulerType = type;
     this.scheduler = this.createScheduler(type, this.config);
   }
 
@@ -216,6 +228,7 @@ export class SimulationEngine {
     this.processManager.reset();
     this.memoryManager.reset();
     this.eventBus.clear();
+    this.emit("SIMULATION_RESET", { time: this.clock.now() }, this.clock.now());
   }
 
   private computePagesForProcess(process: SimProcess): number {
@@ -227,6 +240,14 @@ export class SimulationEngine {
   private createScheduler(type: SchedulerType, config: SimulationConfig): Scheduler {
     if (type === "fcfs") {
       return new FcfsScheduler();
+    }
+
+    if (type === "sjf") {
+      return new SjfScheduler();
+    }
+
+    if (type === "priority") {
+      return new PriorityScheduler();
     }
 
     return new RoundRobinScheduler(config.quantum);

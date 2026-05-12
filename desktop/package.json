@@ -1,6 +1,12 @@
 {
   "name": "@nexusos/desktop",
+  "productName": "NexusOS Lab",
   "version": "0.1.0",
+  "description": "NexusOS Lab — desktop operating system simulator and teaching tool.",
+  "author": {
+    "name": "NexusOS Lab",
+    "email": "noreply@nexusos.local"
+  },
   "private": true,
   "type": "commonjs",
   "main": "dist/main.js",
@@ -31,27 +37,49 @@
   "config": {
     "forge": {
       "packagerConfig": {
+        "name": "NexusOS Lab",
+        "executableName": "nexusos-lab",
         "asar": true,
+        "prune": false,
+        "ignore": [
+          "^/src($|/)",
+          "^/tsconfig.json$",
+          "(^|/)\\.eslintrc",
+          "(^|/)\\.git($|/)"
+        ],
         "extraResource": ["../frontend/dist"]
       },
       "makers": [
         {
           "name": "@electron-forge/maker-squirrel",
           "config": {
-            "name": "nexusos_lab"
+            "name": "nexusos_lab",
+            "setupExe": "NexusOS-Lab-Setup.exe",
+            "description": "NexusOS Lab — operating system simulator",
+            "authors": "NexusOS Lab",
+            "exe": "nexusos-lab.exe"
           }
         },
         {
           "name": "@electron-forge/maker-zip",
-          "platforms": ["darwin"]
+          "platforms": ["darwin", "win32", "linux"]
         },
         {
           "name": "@electron-forge/maker-deb",
-          "config": {}
+          "config": {
+            "options": {
+              "productName": "NexusOS Lab",
+              "maintainer": "NexusOS Lab"
+            }
+          }
         },
         {
           "name": "@electron-forge/maker-rpm",
-          "config": {}
+          "config": {
+            "options": {
+              "productName": "NexusOS Lab"
+            }
+          }
         }
       ]
     }

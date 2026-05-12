@@ -60,7 +60,13 @@ export function ReadyQueue({ events }: ReadyQueueProps) {
     <div className="mt-4">
       <div className="queue-track">
         {queue.length === 0 ? (
-          <span className="text-sm text-ink/50">Queue is empty</span>
+          <div className="text-sm text-ink/50">
+            <p>Queue is empty.</p>
+            <p className="mt-1 text-xs text-ink/40">
+              Either nothing has been loaded yet, or every process is currently
+              running or finished.
+            </p>
+          </div>
         ) : (
           <div className="flex flex-wrap gap-2">
             {queue.map((item) => (

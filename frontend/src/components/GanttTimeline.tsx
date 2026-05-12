@@ -72,8 +72,11 @@ export function GanttTimeline({ events }: TimelineProps) {
   return (
     <div className="mt-4 space-y-4">
       {totalTicks === 0 ? (
-        <div className="flex h-32 items-center justify-center rounded-xl border border-dashed border-ink/20 text-sm text-ink/50">
-          Start the simulation to draw the Gantt timeline.
+        <div className="flex h-32 flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-ink/20 text-center text-sm text-ink/50">
+          <span>No ticks yet.</span>
+          <span className="text-xs text-ink/40">
+            Press Start (top bar) to populate the timeline.
+          </span>
         </div>
       ) : (
         <>
