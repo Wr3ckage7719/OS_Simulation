@@ -18,7 +18,7 @@
     "make": "npm run build && npm run make --workspace=desktop"
   },
   "devDependencies": {
-    "concurrently": "^9.0.1",
-    "typescript": "^5.6.3"
+    "concurrently": "^10.0.3",
+    "typescript": "^6.0.3"
   }
 }
